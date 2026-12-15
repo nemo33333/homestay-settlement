@@ -1,0 +1,120 @@
+HOMESTAY MONTHLY SETTLEMENT — LOCAL DATABASE EDITION (v6.1)
+
+1. EXTRACT THE WHOLE ZIP into a permanent writable folder on your computer.
+2. Install Python 3 from https://www.python.org/downloads/ if not installed.
+   On Windows, enable the Python launcher or Add Python to PATH when offered.
+3. WINDOWS: double-click Start-Windows.bat.
+   MAC: double-click Start-Mac.command.
+   If needed on Mac, open Terminal in this folder and run: python3 server.py
+4. Your browser opens http://127.0.0.1:9842/. Keep the launcher window running.
+   Do not open app/index.html directly. Press Ctrl+C in the launcher to stop.
+
+WHERE THE DATA IS
+- Primary file: local-data/homestay.sqlite3, next to the launchers.
+- Automatic safety snapshots: local-data/backups/ (latest 30, before each save).
+- The browser is only the interface. Clearing browser storage does not erase
+  the database. The Storage / Backups page shows exact paths.
+- Copy local-data to another drive regularly. Snapshots on the same drive
+  cannot protect against failure of that drive.
+- To move between Mac and Windows, STOP the launcher, then copy local-data
+  into the same location in the other app folder. Use one computer at a time.
+- To restore a disk snapshot, stop the launcher, keep a copy of local-data,
+  then copy the chosen backup to local-data/homestay.sqlite3. Restart.
+
+MOVE RECORDS FROM THE OLD BROWSER EDITION
+1. Open the older app in the ORIGINAL browser profile and original folder.
+2. Click Download backup. Keep that JSON file.
+3. Start this database edition. Backups & help > Restore a JSON backup.
+4. Restore replaces the current database records after confirmation and a
+   safety backup. Use the matching household settings for old JSON backups.
+The old browser's records are NOT moved automatically. This ZIP includes
+no real guest records. New JSON backups need the current app version.
+
+IMPORT AIRBNB AND BOOKING.COM
+- Open Import reports. Choose payout CSVs and, for Booking.com unit mapping,
+  its reservation XLS together. Include later payout CSVs where needed.
+- The import previews rows first. Airbnb uses reservation Amount and excludes
+  payout totals; Booking.com uses each section's Net, after fees/tax.
+- Booking.com booking numbers link reservation unit names to payout Net.
+  Save missing payout reminders, even if the reservation XLS is the only
+  file. Upload a later payout CSV to match the stay and review its unit.
+  The reservation price never enters income. Units > Booking.com unit names
+  shows accepted labels.
+- If a platform reports a different net for a saved reference, save the
+  reminder, compare the amounts and choose Use reported net or Keep saved net.
+  Dismissing an unpaid stay clears its reminder without creating income.
+- Known Airbnb listing names map to units. Backup / unknown listings require
+  the actual unit chosen. Exact existing guest/date/channel matches may fill
+  the unit in Booking.com. Other units must be selected manually.
+- Existing matches start UNCHECKED. Select them to update the net amount,
+  preserving extra charges and manual income-month overrides.
+- Imported reservation references prevent duplicate re-imports. Review all
+  rows, select the ones needed, then confirm. XLS is read in memory by your local/NAS app server;
+  it is not stored. CSVs are read in the browser.
+- These payout reports may omit bookings outside their reporting coverage.
+
+EXPENSES
+- Expenses shows the chosen period only, with a separate section per partner.
+- Copy expenses is a SEPARATE page: choose an earlier month and payer, select
+  costs, update prices, and add them to the Month shown at the top.
+- Old months are not changed. Repairs and unforeseen costs are added normally.
+
+SETTLEMENT PAYMENTS
+- In monthly view, compare the two platform net totals and extras against
+  your reports. Tick each after checking. Related booking changes reopen
+  checks. Recurring bills are checked by category and active unit. Shared
+  Wi-Fi covers all units. Add bill fills in the first missing unit.
+- Settlement history opens each recorded month. Check individual balances
+  before paying. A period net of zero can include offsetting monthly balances.
+- Partner settlement shows the original calculated amount and what is left.
+- Record each actual bank payment: amount, date, direction, reference, and
+  settlement month. Several transactions can pay off one month.
+- Payments do not change income, expenses or profit. A later bank date can
+  settle an earlier month. Overpayment appears as a balance in the reverse
+  direction. Delete an incorrect payment entry after confirmation.
+- Marking a payment here records bookkeeping only; it does not transfer money.
+
+REPORTS
+- RM. The first partner receives 70% and the second receives the remaining 30%.
+- Default income basis can be check-in or check-out. A booking's optional
+  manual Income month takes priority; stay dates remain unchanged.
+- Manual months and payment settlement months use day 1 in custom ranges.
+- View supports monthly, quarterly, yearly and inclusive custom dates.
+- Excel includes Summary, Bookings, Expenses and Payments. Edits in Excel do
+  not change the database. JSON backup/restore is also available.
+- Book format 7 includes payout reminders and month-end checks. Keep a
+  backup before updating. Older app versions cannot read format 7.
+- Unit breakdowns are income before expenses; shared costs are not guessed.
+
+VERSION 5 — UNITS AND EASIER EDITING
+Stop the launcher before replacing files. Keep local-data intact, then restart.
+Units > Active / Inactive / All: deactivate discontinued units while keeping
+history. Reactivate to use again. Delete is offered only for units with no
+bookings or expenses. Unused-unit deletion resets listing targets to manual.
+Units > Airbnb listing mappings: view/edit each listing-to-unit relationship.
+Import CSV has a direct link to this setting. Backup listings default to
+Choose during import. Mapping changes apply to future imports only.
+Add/Edit opens a side sheet with fixed Save/Cancel controls. Your list and
+search stay in place. Payment records can also be edited. Changed fields
+require confirmation before discarding. Old JSON versions remain accepted;
+new version 5 backups require this version of the app.
+Browser visual/scroll/focus testing was unavailable for this update because
+preview access was declined. Test the new editor on sample data first.
+
+VERSION 5.1 — LAUNCH AND UNIT BILLS
+Launching the same app twice reopens the running database instead of crashing.
+If a DIFFERENT app folder owns the port, close its launcher before switching;
+the message identifies both database paths. Keep one permanent app folder.
+Expenses > Add/Edit > Charge to unit: select the unit for rent, water,
+electricity or Wi-Fi, or Shared for a cost covering multiple units.
+The Expenses unit filter shows just that unit's bills. Overview and Excel
+show income, tagged unit bills, and the remaining amount before shared costs.
+Existing tags are preserved; shared costs are not automatically split.
+
+VERSION 5.2 — HALF-SCREEN VIEW
+The sidebar becomes a compact Menu on narrower windows. Booking rows adapt
+instead of splitting dates into fragments. Dense reports and settings tables
+scroll within their panels. All fields and Edit/Delete actions remain present.
+On a phone, totals and filters stack. Refresh after saving any open edit to
+load updated code. This update does not change your database or calculations.
+Live responsive visual checks are pending browser preview permission.

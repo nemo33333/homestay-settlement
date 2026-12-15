@@ -1,0 +1,14 @@
+.login-page{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:40px 24px}
+.login-main{width:100%;max-width:440px;padding:0;margin:0}
+.login-brand{display:block;margin-bottom:34px;text-decoration:none;font:32px Georgia,serif;letter-spacing:-.025em;color:var(--forest)}
+.login-brand span{display:block;margin-top:8px;font:14px "Segoe UI",Arial,sans-serif;letter-spacing:0;color:var(--muted)}
+.login-panel{border-top:1px solid var(--line);padding-top:30px}
+.login-panel h1{font:600 28px "Segoe UI",Arial,sans-serif;letter-spacing:-.025em;margin:0 0 12px}
+.login-panel p{line-height:1.65;margin:0 0 24px;color:var(--muted)}
+.login-panel label{display:block;font-weight:600;margin:22px 0 8px}
+.login-panel input{display:block;width:100%;min-height:48px;padding:12px;border:1px solid #a8b8ab;border-radius:7px;background:var(--white);color:var(--ink);font-size:16px}
+.login-panel #password-help,.login-panel #setup-help{font-size:14px;margin:9px 0 20px;overflow-wrap:anywhere}
+.login-panel button{width:100%;min-height:48px;margin:4px 0 26px}
+.login-panel #login-error{color:var(--red);margin:16px 0 10px;min-height:0}
+.login-panel .login-footnote{font-size:13px;margin:0 0 14px}
+@media(max-width:460px){.login-page{padding:28px 20px;place-items:start center}.login-main{margin-top:24px}.login-brand{margin-bottom:26px}.login-panel{padding-top:24px}}

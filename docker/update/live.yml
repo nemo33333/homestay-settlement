@@ -1,0 +1,45 @@
+# Use this as the live project's Compose file, beside data/ and releases/.
+services:
+  homestay:
+    image: homestay-settlement-ocr:local
+    pull_policy: never
+    container_name: homestay-settlement
+    user: "1000:1000"
+    working_dir: /releases
+    command: ["python", "-B", "/releases/launcher.py"]
+    environment:
+      HOMESTAY_ORIGIN: ${HOMESTAY_ORIGIN:?Set the exact browser origin}
+      HOMESTAY_PROFILE: ${HOMESTAY_PROFILE:?Set the local household settings}
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+    ports:
+      - "9842:9842"
+    volumes:
+      - ./releases:/releases:ro
+      - ./update-state:/update-state
+      - ./data:/data
+    restart: unless-stopped
+    stop_grace_period: 35s
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    mem_limit: 256m
+    cpus: 1.0
+    pids_limit: 64
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import os, urllib.request, urllib.parse; origin=os.environ['HOMESTAY_ORIGIN']; req=urllib.request.Request('http://127.0.0.1:9842/health', headers={'Host':urllib.parse.urlsplit(origin).netloc}); urllib.request.urlopen(req, timeout=5).read()"
+      interval: 30s
+      timeout: 6s
+      retries: 3
+      start_period: 15s

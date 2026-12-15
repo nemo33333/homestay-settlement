@@ -1,0 +1,5 @@
+Type,Booking number,Check-in,Checkout,Guest name,Reservation status,Currency,Net,Payout date
+Reservation,MR1,1-Oct-26,3-Oct-26,Synthetic Guest A,ok,MYR,100.01,8-Oct-26
+Reservation,MR3,15-Oct-26,17-Oct-26,Synthetic Guest C,ok,MYR,0,22-Oct-26
+Reservation,SEPT,30-Sep-26,4-Oct-26,Synthetic September,ok,MYR,50.00,8-Oct-26
+Payout,,,,,,MYR,150.01,8-Oct-26

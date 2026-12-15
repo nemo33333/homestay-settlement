@@ -1,0 +1,65 @@
+services:
+  pull:
+    image: alpine/git:latest
+    container_name: homestay-source-pull
+    restart: "no"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    volumes:
+      - deploy-key:/keys:ro
+      - ${HOMESTAY_PATH:?Set the project path}/releases:/releases
+    environment:
+      REPOSITORY: ${HOMESTAY_REPOSITORY:?Set the SSH repository URL}
+      HOMESTAY_ORIGIN: ${HOMESTAY_ORIGIN:?Set the exact browser origin}
+      GIT_SSH_COMMAND: ssh -F /dev/null -i /keys/id_ed25519 -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/keys/known_hosts -o ConnectTimeout=15
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        umask 022
+        test -s /keys/id_ed25519
+        test -s /keys/known_hosts
+        git clone --quiet --depth 1 --single-branch --branch main --no-tags --no-checkout "$$REPOSITORY" /tmp/repo
+        cd /tmp/repo
+        rev=$$(git rev-parse HEAD)
+        current() {
+          timeout 4 wget -q -T 3 -O - "$$HOMESTAY_ORIGIN/health" | sed -n '/"status": *"ok"/s/.*"release": *"\([0-9a-f]\{40\}\)".*/\1/p'
+        }
+        old=$$(current)
+        echo "HomeStay release $$rev"
+        if [ -z "$$old" ] && [ -s /releases/requested ]; then
+          echo "Cannot verify the running app. Check HomeStay and its origin before retrying." >&2
+          exit 1
+        fi
+        if [ "$$rev" = "$$old" ] && [ "$$rev" = "$$(cat /releases/requested)" ]; then
+          echo "Already current"
+          exit 0
+        fi
+        if git ls-tree -r HEAD | grep -Eq '^(120000|160000) '; then exit 1; fi
+        if [ ! -s /releases/launcher.py ]; then
+          git show HEAD:docker/update/launcher.py > /releases/.launcher
+          mv /releases/.launcher /releases/launcher.py
+        fi
+        if [ ! -d "/releases/$$rev" ]; then
+          git archive --format=tar HEAD app vendor server.py nas_auth.py booking_report.py invoice_report.py THIRD-PARTY.md > /tmp/code.tar
+          stage=$$(mktemp -d /releases/.stage-XXXXXX)
+          tar -xf /tmp/code.tar -C "$$stage"
+          test -s "$$stage/app/index.html"
+          chmod 755 "$$stage"
+          mv "$$stage" "/releases/$$rev"
+        fi
+        echo "$$rev" > /releases/.request
+        mv /releases/.request /releases/requested
+        if [ -z "$$old" ]; then echo "First release ready for HomeStay startup"; exit 0; fi
+        for i in $$(seq 1 75); do
+          if [ "$$rev" = "$$(current)" ]; then
+            echo "HomeStay healthy. Previous release: $$old"
+            exit 0
+          fi
+          sleep 1
+        done
+        echo "Update not confirmed. Check HomeStay logs and the active release." >&2
+        exit 1
+volumes:
+  deploy-key: {}

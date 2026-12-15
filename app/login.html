@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Sign in — HomeStay</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/login.css">
+  <script defer src="/i18n.js"></script>
+  <script defer src="/login.js"></script>
+</head>
+<body class="login-page">
+  <main class="login-main">
+    <a class="login-brand" href="/">HomeStay<span>Monthly settlement</span></a>
+    <label class="language-control" for="app-language"><span>Language</span><select id="app-language"><option value="en" lang="en">English</option><option value="zh-Hans" lang="zh-Hans">简体中文</option><option value="ms" lang="ms">Bahasa Melayu</option></select></label>
+    <section class="login-panel" aria-labelledby="login-title" aria-busy="true">
+      <h1 id="login-title">Opening your books…</h1>
+      <p id="login-description">Connecting to your home server.</p>
+      <form id="login-form" hidden>
+        <div id="setup-fields" hidden>
+          <label for="setup-key">One-time setup key</label>
+          <input id="setup-key" name="key" type="password" autocomplete="off" spellcheck="false" aria-describedby="setup-help">
+          <p id="setup-help">In fnOS File Manager, open homestay/data/setup-key.txt. Paste its contents here. This key is removed when setup finishes.</p>
+        </div>
+        <label for="password" id="password-label">Household password</label>
+        <input id="password" name="password" type="password" required minlength="12" maxlength="128" autocomplete="current-password" aria-describedby="password-help">
+        <p id="password-help">Use the password shared with your household.</p>
+        <div id="confirm-field" hidden>
+          <label for="confirm-password">Confirm password</label>
+          <input id="confirm-password" type="password" minlength="12" maxlength="128" autocomplete="new-password">
+        </div>
+        <p id="login-error" role="alert"></p>
+        <button class="primary" id="login-button" type="submit">Sign in</button>
+      </form>
+      <p class="login-footnote">Your records stay on your NAS. Everyone signed in can view and edit the shared books.</p>
+      <p class="login-footnote" id="http-note" hidden>This connection uses HTTP. Use it only on your trusted home network; a password does not encrypt network traffic.</p>
+    </section>
+    <noscript>Enable JavaScript to sign in.</noscript>
+  </main>
+</body>
+</html>
